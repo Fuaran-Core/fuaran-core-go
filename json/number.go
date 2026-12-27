@@ -24,9 +24,10 @@ func FormatNumber(n float64) string {
 // FormatFiniteDouble renders a finite float64 in the canonical Fuaran wire form,
 // matching .NET Double.ToString("R", InvariantCulture):
 //
-//   - shortest round-trip significant digits (Go's strconv shortest form shares the
-//     .NET / V8 / CPython digit sequence — the shortest decimal that round-trips to
-//     a given double is unique, so every correct shortest algorithm agrees);
+//   - shortest round-trip significant digits, and of those the nearest to f. A
+//     double exactly halfway between two such digit strings takes the one whose
+//     last digit is even, as .NET, V8 and CPython write it; Go's strconv does the
+//     same;
 //   - fixed-point layout iff the leading-digit exponent is in [-4, 16];
 //   - otherwise scientific with an uppercase 'E', an always-present exponent sign,
 //     and a >= 2-digit zero-padded exponent;
