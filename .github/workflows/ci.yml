@@ -10,6 +10,9 @@
 # certifies against the vectors of one Core commit, and moving to another is a deliberate change
 # here (core-pin.json), never something a push to Core does to this build. The .NET SDK is set up
 # because the oracle differential builds the reference's oracle process from that checkout.
+# The SDK is the one this repository's global.json pins, not the newest installed: the oracle
+# project passes `--strict-indentation-`, which SDK 10.0.404 and later refuse (FS0243). The gate
+# runs from this repository's root, so that file decides the SDK for the oracle build too.
 #
 # The whole gate is run.ps1, so CI and the one-command entry point cannot diverge.
 
@@ -57,7 +60,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          global-json-file: fuaran-core/global.json
+          global-json-file: fuaran-core-go/global.json
 
       - name: Gate (run.ps1)
         shell: pwsh
